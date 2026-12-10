@@ -31,9 +31,9 @@ func TestSearchDirsIncludesVersionedPatterns(t *testing.T) {
 func TestDirSourceLabelsUnixPaths(t *testing.T) {
 	cases := map[string]string{
 		"/usr/bin":                   "system",
-		"/usr/lib/postgresql/16/bin": "system",
+		"/usr/lib/postgresql/16/bin": "postgres",
 		"/snap/bin":                  "snap",
-		"/opt/mysql/bin":             "opt",
+		"/opt/mysql/bin":             "mysql",
 		"/usr/local/mysql/bin":       "mysql",
 		"/usr/local/pgsql/bin":       "postgres",
 		"/home/dev/.linuxbrew/bin":   "filesystem",

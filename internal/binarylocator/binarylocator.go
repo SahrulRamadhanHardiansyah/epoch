@@ -144,16 +144,17 @@ func dirSource(dir string) string {
 		return "choco"
 	case strings.Contains(lower, "program files"):
 		return "programfiles"
-	case strings.Contains(lower, "/snap/") || strings.HasPrefix(lower, "/snap/"):
+	// Vendor-specific roots win over the generic /usr prefix.
+	case strings.Contains(lower, "/mariadb/") || strings.Contains(lower, "/mysql/"):
+		return "mysql"
+	case strings.Contains(lower, "/postgres") || strings.Contains(lower, "/pgsql"):
+		return "postgres"
+	case strings.Contains(lower, "/snap/"):
 		return "snap"
 	case strings.HasPrefix(lower, "/usr/") || lower == "/usr":
 		return "system"
 	case strings.Contains(lower, "/opt/"):
 		return "opt"
-	case strings.Contains(lower, "/mariadb/") || strings.Contains(lower, "/mysql/"):
-		return "mysql"
-	case strings.Contains(lower, "/postgres"):
-		return "postgres"
 	}
 	return "filesystem"
 }

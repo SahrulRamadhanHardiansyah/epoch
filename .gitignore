@@ -36,6 +36,11 @@ scratch/
 config.local.*
 /appsettings*.json.bak
 
+# Internal docs stay local; only the public README ships.
+*.md
+!README.md
+!docs/**/*.md
+
 # Editors / OS
 .vscode/*
 !.vscode/extensions.json
