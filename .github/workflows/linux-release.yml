@@ -1,0 +1,165 @@
+name: Linux build & release
+
+# Builds the Linux binary (Wails needs CGO + GTK/WebKit2GTK headers, so it runs
+# on a real Ubuntu runner) and packages both a portable tarball and a .deb.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to attach artifacts to (e.g. v1.0.0). Leave empty to only build."
+        required: false
+        type: string
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+env:
+  GO_VERSION: "1.25.x"
+  NODE_VERSION: "22"
+  WAILS_VERSION: "v2.10.2"
+  APP_NAME: epoch
+  BIN_NAME: epoch
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve release tag
+        id: meta
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.tag }}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          VERSION="${TAG#v}"
+          if [ -z "$VERSION" ]; then
+            VERSION="0.0.0~dev.$(date -u +%Y%m%d%H%M)"
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "Building version '${VERSION}' for tag '${TAG:-<none>}'"
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libgtk-3-dev \
+            libwebkit2gtk-4.0-dev \
+            build-essential \
+            pkg-config \
+            dpkg-dev \
+            imagemagick
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install Wails CLI
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@${{ env.WAILS_VERSION }}
+
+      - name: Go tests
+        run: go test ./...
+
+      - name: Frontend install
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build Linux binary
+        run: |
+          set -euo pipefail
+          # wails runs the configured frontend build (npm run build) itself.
+          wails build -clean -platform linux/amd64 -o "${{ env.BIN_NAME }}"
+
+      - name: Prepare layout
+        id: layout
+        run: |
+          set -euo pipefail
+          BIN=$(find build/bin -maxdepth 1 -type f -name "${{ env.BIN_NAME }}" | head -n1)
+          if [ -z "$BIN" ]; then
+            echo "::error::Linux binary not found under build/bin"
+            ls -la build/bin || true
+            exit 1
+          fi
+          echo "binary=${BIN}" >> "$GITHUB_OUTPUT"
+          file "$BIN"
+          chmod +x "$BIN"
+
+          # Portable tarball: binary + license/readme only.
+          mkdir -p dist/portable
+          cp "$BIN" dist/portable/epoch
+          cp README.md dist/portable/README.md
+          tar -C dist/portable -czf "dist/epoch-linux-amd64.tar.gz" .
+          ls -la dist/epoch-linux-amd64.tar.gz
+
+      - name: Build .deb package
+        run: |
+          set -euo pipefail
+          VERSION="${{ steps.meta.outputs.version }}"
+          PKG_ROOT="dist/pkgroot"
+          rm -rf "$PKG_ROOT"
+          install -Dm755 "dist/portable/epoch" "$PKG_ROOT/usr/bin/epoch"
+
+          # Menu entry + icon so it shows up in desktop environments.
+          install -Dm644 packaging/linux/epoch.desktop "$PKG_ROOT/usr/share/applications/epoch.desktop"
+          for size in 64 128 256 512; do
+            convert build/appicon.png -resize "${size}x${size}" "/tmp/epoch-${size}.png"
+            install -Dm644 "/tmp/epoch-${size}.png" "$PKG_ROOT/usr/share/icons/hicolor/${size}x${size}/apps/epoch.png"
+          done
+
+          install -d "$PKG_ROOT/DEBIAN"
+          sed "s/@VERSION@/${VERSION}/" packaging/linux/control.in > "$PKG_ROOT/DEBIAN/control"
+          cp packaging/linux/copyright "$PKG_ROOT/DEBIAN/copyright"
+          chmod 644 "$PKG_ROOT/DEBIAN/control" "$PKG_ROOT/DEBIAN/copyright"
+          dpkg-shlibdeps -O "$PKG_ROOT/usr/bin/epoch" >/dev/null 2>&1 || true
+          dpkg-deb --root-owner-group --build "$PKG_ROOT" "dist/epoch-amd64.deb"
+          dpkg-deb --info "dist/epoch-amd64.deb"
+          dpkg-deb --contents "dist/epoch-amd64.deb" | head -20
+          ls -la dist/epoch-amd64.deb
+
+      - name: Verify the .deb installs
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y ./dist/epoch-amd64.deb
+          test -x /usr/bin/epoch
+          test -f /usr/share/applications/epoch.desktop
+          dpkg -s epoch | grep -E "^(Package|Version|Architecture):"
+          sudo dpkg -r epoch
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: epoch-linux-amd64
+          path: |
+            dist/epoch-linux-amd64.tar.gz
+            dist/epoch-amd64.deb
+          if-no-files-found: error
+
+      - name: Attach to GitHub Release
+        if: steps.meta.outputs.tag != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: Epoch ${{ steps.meta.outputs.tag }}
+          draft: false
+          prerelease: false
+          generate_release_notes: true
+          files: |
+            dist/epoch-linux-amd64.tar.gz
+            dist/epoch-amd64.deb
