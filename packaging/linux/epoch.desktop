@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Epoch
+GenericName=Database Snapshots
+Comment=Snapshot, branch, diff and restore databases
+Exec=/usr/bin/epoch
+Icon=epoch
+Terminal=false
+Categories=Development;Database;
+Keywords=database;mysql;postgres;sqlite;snapshot;diff;erd;
+StartupWMClass=epoch
+StartupNotify=true

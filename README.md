@@ -99,9 +99,46 @@ background operation.
 
 ---
 
+## Install
+
+### Windows
+Prebuilt binary: `build/bin/Epoch.exe`, or the NSIS installer
+`build/bin/epoch-amd64-installer.exe`. Requires the WebView2 runtime, present on
+Windows 10/11 by default.
+
+### Linux (x64)
+Built by the `Linux build & release` workflow and attached to each GitHub Release:
+
+| File | What it is |
+|---|---|
+| `epoch-amd64.deb` | Debian/Ubuntu package — installs `/usr/bin/epoch`, a `.desktop` entry and icons |
+| `epoch-linux-amd64.tar.gz` | Portable binary, no install step |
+
+Epoch is a GTK/WebKit2GTK app, so the runtime libraries are required:
+
+```bash
+# Debian / Ubuntu — the .deb pulls these in automatically
+sudo apt install ./epoch-amd64.deb
+
+# Portable tarball instead (Ubuntu 24.04 names; 22.04 uses
+# libgtk-3-0 and libwebkit2gtk-4.0-37)
+tar -xzf epoch-linux-amd64.tar.gz
+sudo apt install libgtk-3-0t64 libwebkit2gtk-4.1-0
+./epoch
+```
+
+Client tools are only needed for non-Docker databases:
+
+```bash
+sudo apt install mysql-client postgresql-client    # or mariadb-client
+```
+
+Databases inside Docker are dumped through `docker exec`, so `mysqldump`/`pg_dump` are not
+required for those.
+
 ## Quick start
 
-1. Run `Epoch.exe`.
+1. Run `Epoch` (or `Epoch.exe` on Windows).
 2. Epoch scans for databases. Pick one and press **Track** — Docker databases open a
    prefilled form where you usually only confirm the root password.
 3. Press **Save snapshot** (`Ctrl+S`) with a message like *"before migrating orders"*.
@@ -116,22 +153,21 @@ background operation.
 |---|---|
 | `~/.epoch/epoch.db` | Metadata: connections, branches, snapshots, settings |
 | `~/.epoch/snapshots/<conn>/` | Gzip dumps + `.meta.json` sidecars |
-| `~/.epoch/secret.key` | AES-256-GCM key bound to the Windows user profile |
+| `~/.epoch/secret.key` | AES-256-GCM key, file mode 0600 |
 | `~/.epoch/logs/` | App log |
 
 Set `EPOCH_DATA_DIR` to redirect everything (tests and the screenshot tools use this).
 Deleting that folder resets Epoch; your databases are untouched.
 
 Credentials are encrypted with AES-256-GCM rather than the OS keychain, which keeps the
-build CGO-free and portable — a deliberate trade-off noted in `PROGRESS.md`.
+build portable across Windows and Linux — a deliberate trade-off noted in `PROGRESS.md`.
 
 ---
 
 ## Build from source
 
 Requirements: Go 1.25+, Node 20+, and the
-[Wails CLI](https://wails.io/docs/gettingstarted/installation) v2.10.x. WebView2 ships with
-Windows 10/11.
+[Wails CLI](https://wails.io/docs/gettingstarted/installation) v2.10.x.
 
 ```bash
 go install github.com/wailsapp/wails/v2/cmd/wails@v2.10.2
@@ -153,6 +189,25 @@ wails build -clean -nsis
 
 Development loop: `wails dev` (Vite hot reload).
 
+### Building on Linux
+
+Wails needs CGO and the GTK/WebKit2GTK development headers:
+
+```bash
+sudo apt install libgtk-3-dev libwebkit2gtk-4.0-dev build-essential pkg-config
+# Ubuntu 24.04 ships WebKit2GTK 4.1; build against it instead:
+#   sudo apt install libwebkit2gtk-4.1-dev
+#   wails build -tags webkit2_41
+
+wails build -clean -platform linux/amd64 -o epoch
+```
+
+`go test ./...` and `go build ./...` pass on Linux without CGO (`CGO_ENABLED=0`); only the
+Wails shell needs it. The `Linux build & release` workflow
+(`.github/workflows/linux-release.yml`) does this end-to-end on `ubuntu-22.04` and produces
+both the `.deb` and the portable tarball — run it from **Actions → Linux build & release →
+Run workflow** with a tag such as `v1.0.0`, or push a `v*` tag.
+
 ### Repository layout
 
 ```
@@ -164,6 +219,8 @@ internal/detector        Docker / port / client-binary discovery
 internal/db              Per-engine connection and schema/row introspection
 internal/engine          Snapshot, restore, branch, diff, ERD, storage
 internal/config          Paths + AES-GCM secret handling
+packaging/linux          .desktop entry, deb control template, copyright
+.github/workflows        Linux build + .deb packaging + release upload
 frontend/src             React app (Zustand store, typed API facade, UI)
 tools/                   Dev-only: seed demo data, dump fixtures, preview, ERD dump, icons
 ```
@@ -190,4 +247,6 @@ browser. That is how the screenshots above were produced and verified.
 - Tables without a primary key diff by content hash, so edits appear as add + remove.
 - Local servers with neither client binaries nor a container cannot be dumped yet
   (`mysqldump`/`pg_dump` are required outside the Docker path).
-- Windows only (Wails tray and WebView2 assumptions).
+- Windows also ships a system-tray icon; on Linux the tray is disabled and closing the
+  window quits.
+- Packaged for Windows (NSIS `Epoch.exe`) and Linux x64 (`.deb` + portable tarball).

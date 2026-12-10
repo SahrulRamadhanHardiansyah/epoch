@@ -1,5 +1,7 @@
 // Package binarylocator discovers database client binaries (mysqldump, psql, …)
-// on PATH and in common Windows installer locations.
+// on PATH and in the locations installers commonly use on Windows, Linux and
+// macOS (XAMPP/Laragon/Scoop on Windows; /usr/bin, /usr/sbin, Snap and Homebrew
+// elsewhere).
 package binarylocator
 
 import (
@@ -130,7 +132,7 @@ func lookPath(exe string) (string, error) {
 
 // dirSource guesses where a directory came from, for the UI label.
 func dirSource(dir string) string {
-	lower := strings.ToLower(dir)
+	lower := strings.ToLower(filepath.ToSlash(dir))
 	switch {
 	case strings.Contains(lower, "xampp"):
 		return "xampp"
@@ -142,6 +144,16 @@ func dirSource(dir string) string {
 		return "choco"
 	case strings.Contains(lower, "program files"):
 		return "programfiles"
+	case strings.Contains(lower, "/snap/") || strings.HasPrefix(lower, "/snap/"):
+		return "snap"
+	case strings.HasPrefix(lower, "/usr/") || lower == "/usr":
+		return "system"
+	case strings.Contains(lower, "/opt/"):
+		return "opt"
+	case strings.Contains(lower, "/mariadb/") || strings.Contains(lower, "/mysql/"):
+		return "mysql"
+	case strings.Contains(lower, "/postgres"):
+		return "postgres"
 	}
 	return "filesystem"
 }
@@ -151,7 +163,36 @@ func searchDirs() []string {
 	home, _ := os.UserHomeDir()
 	dirs := []string{}
 	if runtime.GOOS != "windows" {
-		return []string{"/usr/local/bin", "/usr/bin", "/opt/homebrew/bin", "/usr/local/mysql/bin"}
+		// Distro packages put the client tools in several places: Portland/sysadmin
+		// binaries land in /usr/sbin on Debian, Snap and Homebrew elsewhere.
+		out := []string{
+			"/usr/local/bin",
+			"/usr/bin",
+			"/usr/sbin",
+			"/usr/local/mysql/bin",
+			"/usr/local/pgsql/bin",
+			"/snap/bin",
+			"/opt/homebrew/bin",
+			"/opt/homebrew/opt/mysql-client/bin",
+		}
+		// Versioned and side-by-side installs, e.g. /usr/lib/postgresql/16/bin.
+		globs := []string{
+			"/usr/lib/postgresql/*/bin",
+			"/opt/*/bin",
+			"/opt/*/*/bin",
+		}
+		if home != "" {
+			globs = append(globs,
+				filepath.Join(home, ".linuxbrew/bin"),
+				filepath.Join(home, ".local/bin"),
+			)
+		}
+		for _, pattern := range globs {
+			if matches, err := filepath.Glob(pattern); err == nil {
+				out = append(out, matches...)
+			}
+		}
+		return out
 	}
 	roots := []string{
 		`C:\xampp\mysql\bin`,

@@ -1,0 +1,22 @@
+Package: epoch
+Version: @VERSION@
+Section: devel
+Priority: optional
+Architecture: amd64
+Maintainer: Sahrul Ramadhan Hardiansyah <sahrul@users.noreply.github.com>
+Installed-Size: 16800
+Depends: libgtk-3-0, libwebkit2gtk-4.0-37 | libwebkit2gtk-4.1-0
+Recommends: docker.io | docker-ce, default-mysql-client | mariadb-client, postgresql-client
+Homepage: https://github.com/SahrulRamadhanHardiansyah/epoch
+Description: Git for databases
+ Epoch takes compressed, restorable snapshots of MySQL/MariaDB, PostgreSQL and
+ SQLite databases, tracks them on git-like branches, diffs schema and row
+ changes visually, restores any snapshot in one click (taking a safety backup
+ first), and renders an interactive entity-relationship diagram.
+ .
+ Databases are auto-detected from Docker containers, loopback servers (XAMPP,
+ Laragon, native) and SQLite files. Credentials are encrypted at rest and all
+ data stays on this machine.
+ .
+ Client tools (mysqldump, pg_dump) are only needed for non-Docker connections;
+ Docker databases are dumped through docker exec.
