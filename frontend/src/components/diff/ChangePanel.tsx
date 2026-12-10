@@ -67,8 +67,9 @@ function Value({ value, tone }: { value: string | null | undefined; tone?: "old"
   );
 }
 
-function RowKey({ values, keys }: { values: RowValues; keys: string[] }) {
-  const cols = keys.length > 0 ? keys : Object.keys(values).slice(0, 2);
+function RowKey({ values, keys }: { values: RowValues; keys: string[] | null | undefined }) {
+  // A dropped table has no columns left, so `primaryKey` arrives as null.
+  const cols = list(keys).length > 0 ? list(keys) : Object.keys(values).slice(0, 2);
   return (
     <span className="flex items-center gap-1.5 text-[10px] text-ink-subtle">
       <KeyRound className="size-2.5 shrink-0" />

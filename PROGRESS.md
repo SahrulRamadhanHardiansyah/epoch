@@ -130,9 +130,11 @@ captured from the production bundle; repository pushed to `main`.
   SVG that renders in Chromium.
 - **Diff view crash fixed (found while capturing screenshots).** Go marshals empty slices as
   `null`; `ChangePanel`/`DiffView` read `.length` / `.map` straight off `indexesAdded`,
-  `indexesRemoved`, `foreignKeysAdded`, `foreignKeysRemoved`, `column.changes` and
-  `schema.tables`. A single table with no index changes blanked the whole app. Guarded
-  everywhere and locked in with `internal/engine/diff_nullshape_test.go`.
+  `indexesRemoved`, `foreignKeysAdded`, `foreignKeysRemoved`, `column.changes`,
+  `schema.tables` and `primaryKey`. A table with no index changes, or a dropped table
+  (whose `primaryKey` is null), blanked the whole app. Guarded everywhere and locked in with
+  `internal/engine/diff_nullshape_test.go`; all eight changed tables in the demo diff were
+  clicked through in the production bundle to confirm none still crash.
 - **UI verification tooling (tracked).** `tools/dumpfixtures` dumps the engine's real JSON
   payloads; `tools/preview.mjs` serves the production bundle against them in a plain
   browser. Screenshots were produced and pixel-verified this way. `tools/shots_demo` builds
