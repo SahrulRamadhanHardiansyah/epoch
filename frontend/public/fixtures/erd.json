@@ -1,0 +1,360 @@
+{
+  "database": "",
+  "source": "Snapshot a48f450",
+  "generatedAt": "2026-12-10T04:20:48Z",
+  "tables": [
+    {
+      "name": "audit_log",
+      "rowCount": 3,
+      "columns": [
+        {
+          "name": "id",
+          "dataType": "INTEGER",
+          "isPrimaryKey": true,
+          "isForeignKey": false,
+          "nullable": true
+        },
+        {
+          "name": "actor",
+          "dataType": "TEXT",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": true
+        },
+        {
+          "name": "action",
+          "dataType": "TEXT",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": true
+        },
+        {
+          "name": "at",
+          "dataType": "TEXT",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": true
+        }
+      ],
+      "isJoinTable": false,
+      "group": 0
+    },
+    {
+      "name": "categories",
+      "rowCount": 5,
+      "columns": [
+        {
+          "name": "id",
+          "dataType": "INTEGER",
+          "isPrimaryKey": true,
+          "isForeignKey": false,
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "dataType": "TEXT",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": false
+        },
+        {
+          "name": "slug",
+          "dataType": "TEXT",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": false
+        }
+      ],
+      "isJoinTable": false,
+      "group": 1
+    },
+    {
+      "name": "customers",
+      "rowCount": 8,
+      "columns": [
+        {
+          "name": "id",
+          "dataType": "INTEGER",
+          "isPrimaryKey": true,
+          "isForeignKey": false,
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "dataType": "TEXT",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": false
+        },
+        {
+          "name": "email",
+          "dataType": "TEXT",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": true
+        },
+        {
+          "name": "loyalty_points",
+          "dataType": "INTEGER",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "dataType": "TEXT",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": true
+        },
+        {
+          "name": "marketing_opt_in",
+          "dataType": "INTEGER",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": false
+        }
+      ],
+      "isJoinTable": false,
+      "group": 1
+    },
+    {
+      "name": "order_items",
+      "rowCount": 9,
+      "columns": [
+        {
+          "name": "id",
+          "dataType": "INTEGER",
+          "isPrimaryKey": true,
+          "isForeignKey": false,
+          "nullable": true
+        },
+        {
+          "name": "order_id",
+          "dataType": "INTEGER",
+          "isPrimaryKey": false,
+          "isForeignKey": true,
+          "nullable": false
+        },
+        {
+          "name": "product_id",
+          "dataType": "INTEGER",
+          "isPrimaryKey": false,
+          "isForeignKey": true,
+          "nullable": false
+        },
+        {
+          "name": "quantity",
+          "dataType": "INTEGER",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": false
+        },
+        {
+          "name": "unit_cents",
+          "dataType": "INTEGER",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": false
+        }
+      ],
+      "isJoinTable": false,
+      "group": 1
+    },
+    {
+      "name": "orders",
+      "rowCount": 8,
+      "columns": [
+        {
+          "name": "id",
+          "dataType": "INTEGER",
+          "isPrimaryKey": true,
+          "isForeignKey": false,
+          "nullable": true
+        },
+        {
+          "name": "customer_id",
+          "dataType": "INTEGER",
+          "isPrimaryKey": false,
+          "isForeignKey": true,
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "dataType": "TEXT",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": false
+        },
+        {
+          "name": "total_cents",
+          "dataType": "INTEGER",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": false
+        },
+        {
+          "name": "placed_at",
+          "dataType": "TEXT",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": true
+        }
+      ],
+      "isJoinTable": false,
+      "group": 1
+    },
+    {
+      "name": "price_history",
+      "rowCount": 2,
+      "columns": [
+        {
+          "name": "id",
+          "dataType": "INTEGER",
+          "isPrimaryKey": true,
+          "isForeignKey": false,
+          "nullable": true
+        },
+        {
+          "name": "product_id",
+          "dataType": "INTEGER",
+          "isPrimaryKey": false,
+          "isForeignKey": true,
+          "nullable": false
+        },
+        {
+          "name": "old_cents",
+          "dataType": "INTEGER",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": false
+        },
+        {
+          "name": "new_cents",
+          "dataType": "INTEGER",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": false
+        },
+        {
+          "name": "changed_at",
+          "dataType": "TEXT",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": true
+        }
+      ],
+      "isJoinTable": false,
+      "group": 1
+    },
+    {
+      "name": "products",
+      "rowCount": 6,
+      "columns": [
+        {
+          "name": "id",
+          "dataType": "INTEGER",
+          "isPrimaryKey": true,
+          "isForeignKey": false,
+          "nullable": true
+        },
+        {
+          "name": "sku",
+          "dataType": "TEXT",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "dataType": "TEXT",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": false
+        },
+        {
+          "name": "category_id",
+          "dataType": "INTEGER",
+          "isPrimaryKey": false,
+          "isForeignKey": true,
+          "nullable": true
+        },
+        {
+          "name": "price_cents",
+          "dataType": "INTEGER",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": false
+        },
+        {
+          "name": "stock",
+          "dataType": "INTEGER",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": false
+        },
+        {
+          "name": "reorder_level",
+          "dataType": "INTEGER",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": false
+        },
+        {
+          "name": "supplier_code",
+          "dataType": "TEXT",
+          "isPrimaryKey": false,
+          "isForeignKey": false,
+          "nullable": true
+        }
+      ],
+      "isJoinTable": false,
+      "group": 1
+    }
+  ],
+  "edges": [
+    {
+      "id": "fk:order_items:fk_order_items_0",
+      "source": "order_items",
+      "target": "products",
+      "sourceColumn": "product_id",
+      "targetColumn": "id",
+      "onDelete": "NO ACTION"
+    },
+    {
+      "id": "fk:order_items:fk_order_items_1",
+      "source": "order_items",
+      "target": "orders",
+      "sourceColumn": "order_id",
+      "targetColumn": "id",
+      "onDelete": "NO ACTION"
+    },
+    {
+      "id": "fk:orders:fk_orders_0",
+      "source": "orders",
+      "target": "customers",
+      "sourceColumn": "customer_id",
+      "targetColumn": "id",
+      "onDelete": "NO ACTION"
+    },
+    {
+      "id": "fk:price_history:fk_price_history_0",
+      "source": "price_history",
+      "target": "products",
+      "sourceColumn": "product_id",
+      "targetColumn": "id",
+      "onDelete": "NO ACTION"
+    },
+    {
+      "id": "fk:products:fk_products_0",
+      "source": "products",
+      "target": "categories",
+      "sourceColumn": "category_id",
+      "targetColumn": "id",
+      "onDelete": "NO ACTION"
+    }
+  ],
+  "isolated": [
+    "audit_log"
+  ]
+}

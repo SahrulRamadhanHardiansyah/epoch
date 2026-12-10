@@ -1,0 +1,8 @@
+{
+  "theme": "dark",
+  "minimizeToTray": false,
+  "closeToTray": false,
+  "autoDetectOnBoot": true,
+  "rowSnapshotLimit": 20000,
+  "compactSidebar": false
+}

@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --app: #09090b;
+  --panel: #0f0f12;
+  --elevated: #18181b;
+  --line: #232327;
+  --line-strong: #2e2e34;
+  --ink: #e9e9ee;
+  --ink-muted: #a1a1aa;
+  --ink-subtle: #71717a;
+  --accent-soft: rgba(59, 130, 246, 0.12);
+}
+
+.light {
+  color-scheme: light;
+  --app: #fafafa;
+  --panel: #ffffff;
+  --elevated: #f4f4f5;
+  --line: #e4e4e7;
+  --line-strong: #d4d4d8;
+  --ink: #18181b;
+  --ink-muted: #52525b;
+  --ink-subtle: #71717a;
+  --accent-soft: rgba(59, 130, 246, 0.1);
+}
+
+* {
+  border-color: var(--line);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--app);
+  color: var(--ink);
+  font-family: Inter, "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system,
+    sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+  overflow: hidden;
+}
+
+input,
+textarea,
+[contenteditable="true"],
+.selectable {
+  user-select: text;
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.28);
+}
+
+/* Compact, desktop-native scrollbars. Overlay-style, never chrome. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #33333a;
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #47474f;
+  background-clip: content-box;
+}
+.light ::-webkit-scrollbar-thumb {
+  background: #c9c9cf;
+  background-clip: content-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  -webkit-app-region: no-drag;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 1px solid #3b82f6;
+  outline-offset: 1px;
+}
+
+/* Subtle dot grid used behind the ERD canvas. */
+.dot-grid {
+  background-image: radial-gradient(circle at 1px 1px, var(--line-strong) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* React Flow tweaks so it matches the shell instead of looking like a demo.
+   React Flow adds its own `light`/`dark` class on `.react-flow` from `colorMode`;
+   that is the same selector as our palette, which is why the ERD passes the app
+   theme through — otherwise cards inherit the light variables on a dark canvas. */
+.react-flow__attribution {
+  display: none;
+}
+.react-flow__edge-path {
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+.react-flow__handle {
+  width: 6px;
+  height: 6px;
+  background: var(--ink-subtle);
+  border: none;
+}
+.react-flow__controls {
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: none;
+  border: 1px solid var(--line);
+}
+.react-flow__controls-button {
+  background: var(--elevated);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-muted);
+  width: 26px;
+  height: 26px;
+}
+.react-flow__controls-button:hover {
+  background: var(--panel);
+}
+.react-flow__controls-button svg {
+  fill: currentColor;
+}
+.react-flow__minimap {
+  background: var(--panel) !important;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+/* Custom table nodes: no default chrome. */
+.epoch-flow {
+  background-color: var(--app);
+}
+.epoch-flow .react-flow__background {
+  background-color: var(--xy-background-color-props, var(--app));
+}
+.epoch-flow .react-flow__minimap {
+  background-color: var(--xy-minimap-background-color-props, var(--panel)) !important;
+}
+.epoch-flow .react-flow__minimap-svg {
+  background-color: transparent !important;
+}
+.epoch-flow .react-flow__minimap-mask {
+  fill: var(--xy-minimap-mask-background-color-props, rgba(9, 9, 11, 0.72));
+}
+.epoch-flow .react-flow__node {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  font-size: inherit;
+  box-shadow: none;
+}
+.epoch-flow .react-flow__node.selected {
+  box-shadow: none;
+}
+.epoch-flow .react-flow__edge.selected .react-flow__edge-path,
+.epoch-flow .react-flow__edge:hover .react-flow__edge-path {
+  stroke: #3b82f6;
+  stroke-width: 1.6;
+}
+.epoch-flow .react-flow__edge-textbg {
+  fill: var(--app);
+}
+.epoch-flow .react-flow__node:focus-visible {
+  outline: none;
+}
+
+/* Thin divider used between toolbar groups. */
+.toolbar-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+}
+
+/* Hide the native drag ghost for draggable panels. */
+.no-drag {
+  -webkit-app-region: no-drag;
+}

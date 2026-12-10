@@ -1,0 +1,20 @@
+[
+  {
+    "id": "d1a7567939daf139fb684fef",
+    "connectionId": "c73f9d8f4571c914d03f2f47",
+    "name": "main",
+    "headSnapshotId": "a48f450a8c1a",
+    "createdAt": "2026-12-10T04:18:27Z",
+    "snapshotCount": 2,
+    "isActive": true
+  },
+  {
+    "id": "270454059cb8cb40b81873f2",
+    "connectionId": "c73f9d8f4571c914d03f2f47",
+    "name": "experiment/reporting",
+    "headSnapshotId": "89944a44ca2d",
+    "createdAt": "2026-12-10T04:18:28Z",
+    "snapshotCount": 0,
+    "isActive": false
+  }
+]

@@ -1,0 +1,50 @@
+# Build output
+build/bin/
+build/*.syso
+*.exe
+*.exe~
+*.dll
+*.test
+*.out
+
+# Wails / NSIS installers
+build/windows/installer/*.exe
+build/windows/installer/*.tmp
+
+# Go
+vendor/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/package.json.md5
+npm-debug.log*
+.eslintcache
+
+# Local data, scratch stores and screenshot fixtures
+.epoch/
+*EPOCH_DATA_DIR*/
+scratch/
+*.sqlite.tmp
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+config.local.*
+/appsettings*.json.bak
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Screenshots ARE tracked — deliberate exception
+!docs/screenshots/
+!docs/screenshots/*.png

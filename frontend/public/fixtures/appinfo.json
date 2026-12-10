@@ -1,0 +1,10 @@
+{
+  "version": "0.1.0",
+  "dataDir": "C:/Users/Sahrul/AppData/Local/hermes/cache/scratch/epoch_shots",
+  "snapshotsDir": "C:\\Users\\Sahrul\\AppData\\Local\\hermes\\cache\\scratch\\epoch_shots\\snapshots",
+  "os": "windows/amd64",
+  "tools": null,
+  "dockerOk": false,
+  "dockerVersion": "",
+  "dockerError": ""
+}

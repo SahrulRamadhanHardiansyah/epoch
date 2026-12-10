@@ -1,0 +1,21 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "epoch",
+  "outputfilename": "Epoch",
+  "frontend:install": "npm install",
+  "frontend:build": "npm run build",
+  "frontend:dev:watcher": "npm run dev",
+  "frontend:dev:serverUrl": "auto",
+  "author": {
+    "name": "Sahrul",
+    "email": ""
+  },
+  "info": {
+    "companyName": "Epoch",
+    "productName": "Epoch",
+    "productVersion": "0.1.0",
+    "copyright": "Copyright © 2026",
+    "comments": "Git for local & remote databases"
+  },
+  "debounceMS": 150
+}

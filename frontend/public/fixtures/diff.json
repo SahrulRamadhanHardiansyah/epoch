@@ -1,0 +1,1028 @@
+{
+  "base": {
+    "id": "89944a44ca2d",
+    "label": "Baseline before pricing rework",
+    "subtitle": "89944a4 · main",
+    "createdAt": "2026-12-10T04:18:27Z",
+    "totalRows": 34,
+    "tableCount": 7
+  },
+  "target": {
+    "id": "a48f450a8c1a",
+    "label": "Apply voucher rules and restock",
+    "subtitle": "a48f450 · main",
+    "createdAt": "2026-12-10T04:18:28Z",
+    "totalRows": 41,
+    "tableCount": 7
+  },
+  "schema": {
+    "tables": [
+      {
+        "name": "customers",
+        "kind": "modified",
+        "columns": [
+          {
+            "name": "marketing_opt_in",
+            "kind": "added",
+            "base": null,
+            "target": {
+              "name": "marketing_opt_in",
+              "dataType": "INTEGER",
+              "nullable": false,
+              "default": "0",
+              "isPrimaryKey": false,
+              "ordinal": 6,
+              "extra": "pk0"
+            },
+            "changes": null
+          }
+        ],
+        "indexesAdded": [],
+        "indexesRemoved": [],
+        "foreignKeysAdded": [],
+        "foreignKeysRemoved": [],
+        "baseRowCount": 6,
+        "targetRowCount": 8
+      },
+      {
+        "name": "orders",
+        "kind": "modified",
+        "columns": [],
+        "indexesAdded": [],
+        "indexesRemoved": [
+          {
+            "name": "idx_orders_customer",
+            "unique": false,
+            "primary": false,
+            "columns": [
+              "customer_id"
+            ],
+            "method": "btree"
+          }
+        ],
+        "foreignKeysAdded": [],
+        "foreignKeysRemoved": [],
+        "baseRowCount": 6,
+        "targetRowCount": 8
+      },
+      {
+        "name": "price_history",
+        "kind": "added",
+        "columns": [
+          {
+            "name": "id",
+            "kind": "added",
+            "base": null,
+            "target": {
+              "name": "id",
+              "dataType": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "isPrimaryKey": true,
+              "ordinal": 1,
+              "extra": "pk1"
+            },
+            "changes": []
+          },
+          {
+            "name": "product_id",
+            "kind": "added",
+            "base": null,
+            "target": {
+              "name": "product_id",
+              "dataType": "INTEGER",
+              "nullable": false,
+              "default": null,
+              "isPrimaryKey": false,
+              "ordinal": 2,
+              "extra": "pk0"
+            },
+            "changes": []
+          },
+          {
+            "name": "old_cents",
+            "kind": "added",
+            "base": null,
+            "target": {
+              "name": "old_cents",
+              "dataType": "INTEGER",
+              "nullable": false,
+              "default": null,
+              "isPrimaryKey": false,
+              "ordinal": 3,
+              "extra": "pk0"
+            },
+            "changes": []
+          },
+          {
+            "name": "new_cents",
+            "kind": "added",
+            "base": null,
+            "target": {
+              "name": "new_cents",
+              "dataType": "INTEGER",
+              "nullable": false,
+              "default": null,
+              "isPrimaryKey": false,
+              "ordinal": 4,
+              "extra": "pk0"
+            },
+            "changes": []
+          },
+          {
+            "name": "changed_at",
+            "kind": "added",
+            "base": null,
+            "target": {
+              "name": "changed_at",
+              "dataType": "TEXT",
+              "nullable": true,
+              "default": null,
+              "isPrimaryKey": false,
+              "ordinal": 5,
+              "extra": "pk0"
+            },
+            "changes": []
+          }
+        ],
+        "indexesAdded": null,
+        "indexesRemoved": null,
+        "foreignKeysAdded": [
+          {
+            "name": "fk_price_history_0",
+            "columns": [
+              "product_id"
+            ],
+            "refTable": "products",
+            "refColumns": [
+              "id"
+            ],
+            "onDelete": "NO ACTION",
+            "onUpdate": "NO ACTION"
+          }
+        ],
+        "foreignKeysRemoved": null,
+        "baseRowCount": 0,
+        "targetRowCount": 2
+      },
+      {
+        "name": "products",
+        "kind": "modified",
+        "columns": [
+          {
+            "name": "reorder_level",
+            "kind": "added",
+            "base": null,
+            "target": {
+              "name": "reorder_level",
+              "dataType": "INTEGER",
+              "nullable": false,
+              "default": "5",
+              "isPrimaryKey": false,
+              "ordinal": 7,
+              "extra": "pk0"
+            },
+            "changes": null
+          },
+          {
+            "name": "supplier_code",
+            "kind": "added",
+            "base": null,
+            "target": {
+              "name": "supplier_code",
+              "dataType": "TEXT",
+              "nullable": true,
+              "default": null,
+              "isPrimaryKey": false,
+              "ordinal": 8,
+              "extra": "pk0"
+            },
+            "changes": null
+          }
+        ],
+        "indexesAdded": [],
+        "indexesRemoved": [],
+        "foreignKeysAdded": [],
+        "foreignKeysRemoved": [],
+        "baseRowCount": 7,
+        "targetRowCount": 6
+      },
+      {
+        "name": "vouchers",
+        "kind": "removed",
+        "columns": [
+          {
+            "name": "id",
+            "kind": "removed",
+            "base": {
+              "name": "id",
+              "dataType": "INTEGER",
+              "nullable": true,
+              "default": null,
+              "isPrimaryKey": true,
+              "ordinal": 1,
+              "extra": "pk1"
+            },
+            "target": null,
+            "changes": []
+          },
+          {
+            "name": "code",
+            "kind": "removed",
+            "base": {
+              "name": "code",
+              "dataType": "TEXT",
+              "nullable": false,
+              "default": null,
+              "isPrimaryKey": false,
+              "ordinal": 2,
+              "extra": "pk0"
+            },
+            "target": null,
+            "changes": []
+          },
+          {
+            "name": "percent_off",
+            "kind": "removed",
+            "base": {
+              "name": "percent_off",
+              "dataType": "INTEGER",
+              "nullable": false,
+              "default": null,
+              "isPrimaryKey": false,
+              "ordinal": 3,
+              "extra": "pk0"
+            },
+            "target": null,
+            "changes": []
+          },
+          {
+            "name": "expires_at",
+            "kind": "removed",
+            "base": {
+              "name": "expires_at",
+              "dataType": "TEXT",
+              "nullable": true,
+              "default": null,
+              "isPrimaryKey": false,
+              "ordinal": 4,
+              "extra": "pk0"
+            },
+            "target": null,
+            "changes": []
+          }
+        ],
+        "indexesAdded": null,
+        "indexesRemoved": null,
+        "foreignKeysAdded": null,
+        "foreignKeysRemoved": null,
+        "baseRowCount": 2,
+        "targetRowCount": 0
+      }
+    ],
+    "tablesAdded": 1,
+    "tablesRemoved": 1,
+    "tablesModified": 3
+  },
+  "data": [
+    {
+      "table": "audit_log",
+      "primaryKey": [
+        "id"
+      ],
+      "added": [
+        {
+          "kind": "added",
+          "key": "3",
+          "old": null,
+          "new": {
+            "action": "signup",
+            "actor": "yoga",
+            "at": "2026-03-31T10:00:00Z",
+            "id": "3"
+          },
+          "cells": null,
+          "primaryKeyMissing": false
+        }
+      ],
+      "removed": [],
+      "modified": [],
+      "addedCount": 1,
+      "removedCount": 0,
+      "modifiedCount": 0,
+      "truncated": false,
+      "primaryKeyMissing": false,
+      "comparedRows": 5
+    },
+    {
+      "table": "categories",
+      "primaryKey": [
+        "id"
+      ],
+      "added": [
+        {
+          "kind": "added",
+          "key": "5",
+          "old": null,
+          "new": {
+            "id": "5",
+            "name": "Bundles",
+            "slug": "bundles"
+          },
+          "cells": null,
+          "primaryKeyMissing": false
+        }
+      ],
+      "removed": [],
+      "modified": [],
+      "addedCount": 1,
+      "removedCount": 0,
+      "modifiedCount": 0,
+      "truncated": false,
+      "primaryKeyMissing": false,
+      "comparedRows": 9
+    },
+    {
+      "table": "customers",
+      "primaryKey": [
+        "id"
+      ],
+      "added": [
+        {
+          "kind": "added",
+          "key": "7",
+          "old": null,
+          "new": {
+            "created_at": "2026-03-30",
+            "email": "nadia@example.com",
+            "id": "7",
+            "loyalty_points": "50",
+            "marketing_opt_in": "1",
+            "name": "Nadia Kusuma"
+          },
+          "cells": null,
+          "primaryKeyMissing": false
+        },
+        {
+          "kind": "added",
+          "key": "8",
+          "old": null,
+          "new": {
+            "created_at": "2026-03-31",
+            "email": "yoga@example.com",
+            "id": "8",
+            "loyalty_points": "0",
+            "marketing_opt_in": "0",
+            "name": "Yoga Saputra"
+          },
+          "cells": null,
+          "primaryKeyMissing": false
+        }
+      ],
+      "removed": [],
+      "modified": [
+        {
+          "kind": "modified",
+          "key": "1",
+          "old": {
+            "created_at": "2026-01-04",
+            "email": "rina@example.com",
+            "id": "1",
+            "loyalty_points": "120",
+            "name": "Rina Wijaya"
+          },
+          "new": {
+            "created_at": "2026-01-04",
+            "email": "rina@example.com",
+            "id": "1",
+            "loyalty_points": "120",
+            "marketing_opt_in": "0",
+            "name": "Rina Wijaya"
+          },
+          "cells": [
+            {
+              "column": "marketing_opt_in",
+              "old": null,
+              "new": "0"
+            }
+          ],
+          "primaryKeyMissing": false
+        },
+        {
+          "kind": "modified",
+          "key": "2",
+          "old": {
+            "created_at": "2026-01-11",
+            "email": "budi@example.com",
+            "id": "2",
+            "loyalty_points": "40",
+            "name": "Budi Santoso"
+          },
+          "new": {
+            "created_at": "2026-01-11",
+            "email": "budi@example.com",
+            "id": "2",
+            "loyalty_points": "40",
+            "marketing_opt_in": "0",
+            "name": "Budi Santoso"
+          },
+          "cells": [
+            {
+              "column": "marketing_opt_in",
+              "old": null,
+              "new": "0"
+            }
+          ],
+          "primaryKeyMissing": false
+        },
+        {
+          "kind": "modified",
+          "key": "3",
+          "old": {
+            "created_at": "2026-02-02",
+            "email": "sari@example.com",
+            "id": "3",
+            "loyalty_points": "310",
+            "name": "Sari Dewi"
+          },
+          "new": {
+            "created_at": "2026-02-02",
+            "email": "sari@example.com",
+            "id": "3",
+            "loyalty_points": "310",
+            "marketing_opt_in": "0",
+            "name": "Sari Dewi"
+          },
+          "cells": [
+            {
+              "column": "marketing_opt_in",
+              "old": null,
+              "new": "0"
+            }
+          ],
+          "primaryKeyMissing": false
+        },
+        {
+          "kind": "modified",
+          "key": "4",
+          "old": {
+            "created_at": "2026-02-19",
+            "email": "agus@example.com",
+            "id": "4",
+            "loyalty_points": "15",
+            "name": "Agus Pratama"
+          },
+          "new": {
+            "created_at": "2026-02-19",
+            "email": "agus@example.com",
+            "id": "4",
+            "loyalty_points": "15",
+            "marketing_opt_in": "0",
+            "name": "Agus Pratama"
+          },
+          "cells": [
+            {
+              "column": "marketing_opt_in",
+              "old": null,
+              "new": "0"
+            }
+          ],
+          "primaryKeyMissing": false
+        },
+        {
+          "kind": "modified",
+          "key": "5",
+          "old": {
+            "created_at": "2026-03-08",
+            "email": "maya@example.com",
+            "id": "5",
+            "loyalty_points": "260",
+            "name": "Maya Putri"
+          },
+          "new": {
+            "created_at": "2026-03-08",
+            "email": "maya@example.com",
+            "id": "5",
+            "loyalty_points": "290",
+            "marketing_opt_in": "0",
+            "name": "Maya Putri"
+          },
+          "cells": [
+            {
+              "column": "loyalty_points",
+              "old": "260",
+              "new": "290"
+            },
+            {
+              "column": "marketing_opt_in",
+              "old": null,
+              "new": "0"
+            }
+          ],
+          "primaryKeyMissing": false
+        },
+        {
+          "kind": "modified",
+          "key": "6",
+          "old": {
+            "created_at": "2026-03-27",
+            "email": "dimas@example.com",
+            "id": "6",
+            "loyalty_points": "0",
+            "name": "Dimas Nugroho"
+          },
+          "new": {
+            "created_at": "2026-03-27",
+            "email": "dimas@example.com",
+            "id": "6",
+            "loyalty_points": "0",
+            "marketing_opt_in": "0",
+            "name": "Dimas Nugroho"
+          },
+          "cells": [
+            {
+              "column": "marketing_opt_in",
+              "old": null,
+              "new": "0"
+            }
+          ],
+          "primaryKeyMissing": false
+        }
+      ],
+      "addedCount": 2,
+      "removedCount": 0,
+      "modifiedCount": 6,
+      "truncated": false,
+      "primaryKeyMissing": false,
+      "comparedRows": 14
+    },
+    {
+      "table": "order_items",
+      "primaryKey": [
+        "id"
+      ],
+      "added": [
+        {
+          "kind": "added",
+          "key": "10",
+          "old": null,
+          "new": {
+            "id": "10",
+            "order_id": "8",
+            "product_id": "5",
+            "quantity": "1",
+            "unit_cents": "79000"
+          },
+          "cells": null,
+          "primaryKeyMissing": false
+        },
+        {
+          "kind": "added",
+          "key": "8",
+          "old": null,
+          "new": {
+            "id": "8",
+            "order_id": "7",
+            "product_id": "3",
+            "quantity": "1",
+            "unit_cents": "1290000"
+          },
+          "cells": null,
+          "primaryKeyMissing": false
+        },
+        {
+          "kind": "added",
+          "key": "9",
+          "old": null,
+          "new": {
+            "id": "9",
+            "order_id": "7",
+            "product_id": "5",
+            "quantity": "2",
+            "unit_cents": "79000"
+          },
+          "cells": null,
+          "primaryKeyMissing": false
+        }
+      ],
+      "removed": [
+        {
+          "kind": "removed",
+          "key": "4",
+          "old": {
+            "id": "4",
+            "order_id": "3",
+            "product_id": "2",
+            "quantity": "1",
+            "unit_cents": "2450000"
+          },
+          "new": null,
+          "cells": null,
+          "primaryKeyMissing": false
+        }
+      ],
+      "modified": [
+        {
+          "kind": "modified",
+          "key": "2",
+          "old": {
+            "id": "2",
+            "order_id": "1",
+            "product_id": "6",
+            "quantity": "2",
+            "unit_cents": "215000"
+          },
+          "new": {
+            "id": "2",
+            "order_id": "1",
+            "product_id": "6",
+            "quantity": "3",
+            "unit_cents": "215000"
+          },
+          "cells": [
+            {
+              "column": "quantity",
+              "old": "2",
+              "new": "3"
+            }
+          ],
+          "primaryKeyMissing": false
+        }
+      ],
+      "addedCount": 3,
+      "removedCount": 1,
+      "modifiedCount": 1,
+      "truncated": false,
+      "primaryKeyMissing": false,
+      "comparedRows": 16
+    },
+    {
+      "table": "orders",
+      "primaryKey": [
+        "id"
+      ],
+      "added": [
+        {
+          "kind": "added",
+          "key": "7",
+          "old": null,
+          "new": {
+            "customer_id": "7",
+            "id": "7",
+            "placed_at": "2026-03-30",
+            "status": "paid",
+            "total_cents": "1358000"
+          },
+          "cells": null,
+          "primaryKeyMissing": false
+        },
+        {
+          "kind": "added",
+          "key": "8",
+          "old": null,
+          "new": {
+            "customer_id": "8",
+            "id": "8",
+            "placed_at": "2026-03-31",
+            "status": "pending",
+            "total_cents": "88000"
+          },
+          "cells": null,
+          "primaryKeyMissing": false
+        }
+      ],
+      "removed": [],
+      "modified": [],
+      "addedCount": 2,
+      "removedCount": 0,
+      "modifiedCount": 0,
+      "truncated": false,
+      "primaryKeyMissing": false,
+      "comparedRows": 14
+    },
+    {
+      "table": "price_history",
+      "primaryKey": [
+        "id"
+      ],
+      "added": [
+        {
+          "kind": "added",
+          "key": "1",
+          "old": null,
+          "new": {
+            "changed_at": "2026-03-30",
+            "id": "1",
+            "new_cents": "2590000",
+            "old_cents": "2450000",
+            "product_id": "2"
+          },
+          "cells": null,
+          "primaryKeyMissing": false
+        },
+        {
+          "kind": "added",
+          "key": "2",
+          "old": null,
+          "new": {
+            "changed_at": "2026-03-30",
+            "id": "2",
+            "new_cents": "79000",
+            "old_cents": "89000",
+            "product_id": "5"
+          },
+          "cells": null,
+          "primaryKeyMissing": false
+        }
+      ],
+      "removed": [],
+      "modified": [],
+      "addedCount": 2,
+      "removedCount": 0,
+      "modifiedCount": 0,
+      "truncated": false,
+      "primaryKeyMissing": false,
+      "comparedRows": 2
+    },
+    {
+      "table": "products",
+      "primaryKey": [
+        "id"
+      ],
+      "added": [],
+      "removed": [
+        {
+          "kind": "removed",
+          "key": "7",
+          "old": {
+            "category_id": "4",
+            "id": "7",
+            "name": "Onsite Setup",
+            "price_cents": "750000",
+            "sku": "SV-400",
+            "stock": "5"
+          },
+          "new": null,
+          "cells": null,
+          "primaryKeyMissing": false
+        }
+      ],
+      "modified": [
+        {
+          "kind": "modified",
+          "key": "1",
+          "old": {
+            "category_id": "1",
+            "id": "1",
+            "name": "Mechanical Keyboard",
+            "price_cents": "890000",
+            "sku": "HW-100",
+            "stock": "24"
+          },
+          "new": {
+            "category_id": "1",
+            "id": "1",
+            "name": "Mechanical Keyboard",
+            "price_cents": "890000",
+            "reorder_level": "5",
+            "sku": "HW-100",
+            "stock": "24",
+            "supplier_code": null
+          },
+          "cells": [
+            {
+              "column": "reorder_level",
+              "old": null,
+              "new": "5"
+            }
+          ],
+          "primaryKeyMissing": false
+        },
+        {
+          "kind": "modified",
+          "key": "2",
+          "old": {
+            "category_id": "1",
+            "id": "2",
+            "name": "27\" Monitor",
+            "price_cents": "2450000",
+            "sku": "HW-101",
+            "stock": "8"
+          },
+          "new": {
+            "category_id": "1",
+            "id": "2",
+            "name": "27\" Monitor",
+            "price_cents": "2590000",
+            "reorder_level": "5",
+            "sku": "HW-101",
+            "stock": "6",
+            "supplier_code": null
+          },
+          "cells": [
+            {
+              "column": "price_cents",
+              "old": "2450000",
+              "new": "2590000"
+            },
+            {
+              "column": "reorder_level",
+              "old": null,
+              "new": "5"
+            },
+            {
+              "column": "stock",
+              "old": "8",
+              "new": "6"
+            }
+          ],
+          "primaryKeyMissing": false
+        },
+        {
+          "kind": "modified",
+          "key": "3",
+          "old": {
+            "category_id": "1",
+            "id": "3",
+            "name": "USB-C Dock",
+            "price_cents": "1290000",
+            "sku": "HW-102",
+            "stock": "15"
+          },
+          "new": {
+            "category_id": "1",
+            "id": "3",
+            "name": "USB-C Dock",
+            "price_cents": "1290000",
+            "reorder_level": "5",
+            "sku": "HW-102",
+            "stock": "15",
+            "supplier_code": null
+          },
+          "cells": [
+            {
+              "column": "reorder_level",
+              "old": null,
+              "new": "5"
+            }
+          ],
+          "primaryKeyMissing": false
+        },
+        {
+          "kind": "modified",
+          "key": "4",
+          "old": {
+            "category_id": "2",
+            "id": "4",
+            "name": "Epoch Pro License",
+            "price_cents": "450000",
+            "sku": "SW-200",
+            "stock": "999"
+          },
+          "new": {
+            "category_id": "2",
+            "id": "4",
+            "name": "Epoch Pro License",
+            "price_cents": "450000",
+            "reorder_level": "5",
+            "sku": "SW-200",
+            "stock": "999",
+            "supplier_code": null
+          },
+          "cells": [
+            {
+              "column": "reorder_level",
+              "old": null,
+              "new": "5"
+            }
+          ],
+          "primaryKeyMissing": false
+        },
+        {
+          "kind": "modified",
+          "key": "5",
+          "old": {
+            "category_id": "3",
+            "id": "5",
+            "name": "Braided Cable",
+            "price_cents": "89000",
+            "sku": "AC-300",
+            "stock": "120"
+          },
+          "new": {
+            "category_id": "3",
+            "id": "5",
+            "name": "Braided Cable",
+            "price_cents": "79000",
+            "reorder_level": "5",
+            "sku": "AC-300",
+            "stock": "120",
+            "supplier_code": null
+          },
+          "cells": [
+            {
+              "column": "price_cents",
+              "old": "89000",
+              "new": "79000"
+            },
+            {
+              "column": "reorder_level",
+              "old": null,
+              "new": "5"
+            }
+          ],
+          "primaryKeyMissing": false
+        },
+        {
+          "kind": "modified",
+          "key": "6",
+          "old": {
+            "category_id": "3",
+            "id": "6",
+            "name": "Laptop Sleeve",
+            "price_cents": "215000",
+            "sku": "AC-301",
+            "stock": "42"
+          },
+          "new": {
+            "category_id": "3",
+            "id": "6",
+            "name": "Laptop Sleeve",
+            "price_cents": "215000",
+            "reorder_level": "5",
+            "sku": "AC-301",
+            "stock": "42",
+            "supplier_code": null
+          },
+          "cells": [
+            {
+              "column": "reorder_level",
+              "old": null,
+              "new": "5"
+            }
+          ],
+          "primaryKeyMissing": false
+        }
+      ],
+      "addedCount": 0,
+      "removedCount": 1,
+      "modifiedCount": 6,
+      "truncated": false,
+      "primaryKeyMissing": false,
+      "comparedRows": 13
+    },
+    {
+      "table": "vouchers",
+      "primaryKey": null,
+      "added": null,
+      "removed": [
+        {
+          "kind": "removed",
+          "key": "1",
+          "old": {
+            "code": "LAUNCH10",
+            "expires_at": "2026-04-01",
+            "id": "1",
+            "percent_off": "10"
+          },
+          "new": null,
+          "cells": null,
+          "primaryKeyMissing": false
+        },
+        {
+          "kind": "removed",
+          "key": "2",
+          "old": {
+            "code": "LOYAL20",
+            "expires_at": "2026-05-01",
+            "id": "2",
+            "percent_off": "20"
+          },
+          "new": null,
+          "cells": null,
+          "primaryKeyMissing": false
+        }
+      ],
+      "modified": null,
+      "addedCount": 0,
+      "removedCount": 2,
+      "modifiedCount": 0,
+      "truncated": true,
+      "primaryKeyMissing": false,
+      "comparedRows": 0
+    }
+  ],
+  "summary": {
+    "tablesAdded": 1,
+    "tablesRemoved": 1,
+    "tablesModified": 3,
+    "columnsChanged": 12,
+    "rowsAdded": 11,
+    "rowsRemoved": 4,
+    "rowsModified": 13,
+    "totalRowDelta": 7,
+    "sizeDelta": 0,
+    "durationMs": 2
+  },
+  "warnings": null
+}

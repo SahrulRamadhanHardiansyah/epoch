@@ -1,0 +1,18 @@
+[
+  {
+    "id": "c73f9d8f4571c914d03f2f47",
+    "name": "demo-shop",
+    "engine": "sqlite",
+    "sourceType": "local",
+    "host": "",
+    "port": 0,
+    "username": "",
+    "database": "",
+    "dockerContainer": "",
+    "filePath": "C:\\Users\\Sahrul\\AppData\\Local\\hermes\\cache\\scratch\\epoch_shots\\demo-shop.sqlite",
+    "useSsl": false,
+    "activeBranchId": "d1a7567939daf139fb684fef",
+    "createdAt": "2026-12-10T04:18:27Z",
+    "hasPassword": false
+  }
+]
